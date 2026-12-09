@@ -1,0 +1,393 @@
+/* Introduction to Coffee — parallax explainer
+ *
+ * Two layouts share this file:
+ *   default      a calm, stacked illustrated article (no JS, or prefers-reduced-motion)
+ *   html.motion  full-screen scenes with parallax, added by js/main.js
+ *
+ * Illustration coordinates: the stage is 1920 x 1080 units. Elements are placed
+ * with --x / --y (and --w / --h) in those units; see .pin, .box and .sprite.
+ */
+
+:root {
+  --parchment: #F4E9D8;
+  --cream: #FBF5EA;
+  --leaf: #3E6B48;
+  --cherry: #B5382F;
+  --honey: #D9A441;
+  --roast: #6B4226;
+  --espresso: #2B1B14;
+  --highland: #8FB3C4;
+
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --tracker-h: 3.25rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--parchment); color: var(--espresso); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  font: 400 1.125rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* light paper grain over everything */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2 { font-family: var(--serif); font-weight: 700; line-height: 1.08; margin: 0 0 .9rem; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.75rem); }
+h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
+p { margin: 0 0 1rem; }
+p:last-child { margin-bottom: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--honey); outline-offset: 3px; border-radius: 4px; }
+
+.eyebrow {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--roast);
+  margin-bottom: .6rem;
+}
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 60;
+  background: var(--espresso); color: var(--cream); padding: .6rem 1rem; border-radius: .5rem;
+}
+.skip:focus { top: 1rem; }
+
+/* ---------- progress tracker ---------- */
+.tracker {
+  position: fixed; inset: 0 0 auto; z-index: 30;
+  height: var(--tracker-h);
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+  background: rgba(244, 233, 216, .86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: .85rem;
+}
+.tracker__home { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; text-decoration: none; white-space: nowrap; }
+.tracker__nav ol { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+.tracker__nav a {
+  display: block; padding: .3rem .7rem; border-radius: 999px;
+  text-decoration: none; color: var(--roast); font-weight: 600; white-space: nowrap;
+}
+.tracker__nav a:hover { background: rgba(107, 66, 38, .1); }
+.tracker__nav a[aria-current] { background: var(--espresso); color: var(--cream); }
+.tracker__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(107, 66, 38, .15); }
+.tracker__fill { height: 100%; background: var(--cherry); transform-origin: 0 50%; transform: scaleX(0); }
+.tracker__bean {
+  position: absolute; top: 50%; left: 0; width: 16px; height: 11px; margin: -5.5px 0 0 -8px;
+  border-radius: 50%; background: var(--roast);
+  box-shadow: inset -3px 0 0 -1px rgba(0,0,0,.25);
+}
+
+/* ---------- scenes: default stacked article ---------- */
+main { padding-top: var(--tracker-h); }
+
+.scene { padding: 3.5rem 1.25rem; max-width: 72rem; margin: 0 auto; scroll-margin-top: var(--tracker-h); }
+.scene__sticky { display: grid; gap: 1.75rem; }
+.card { max-width: 40rem; }
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 1rem;
+  container-type: size;
+  background: var(--parchment);
+}
+.camera, .overlay { position: absolute; inset: 0; }
+
+/* layers bleed 86 units above and below (and back layers 192 left and right) so they can drift */
+.layer { position: absolute; left: 0; width: 100%; top: -7.963%; height: 116.019%; }
+.layer--back { left: -10%; width: 120%; }
+.layer > img { display: block; width: 100%; height: 100%; }
+
+.fx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.box {
+  position: absolute;
+  left: calc(var(--x) / 1920 * 100%);
+  top: calc(var(--y) / 1080 * 100%);
+  width: calc(var(--w) / 1920 * 100%);
+  height: calc(var(--h) / 1080 * 100%);
+}
+/* sprites are anchored at their bottom centre */
+.sprite {
+  position: absolute; display: block;
+  left: calc((var(--x) - var(--w) / 2) / 1920 * 100%);
+  top: calc((var(--y) - var(--h)) / 1080 * 100%);
+  width: calc(var(--w) / 1920 * 100%);
+  height: calc(var(--h) / 1080 * 100%);
+}
+
+.pins { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.pin {
+  position: absolute;
+  left: calc(var(--x) / 1920 * 100%);
+  top: calc(var(--y) / 1080 * 100%);
+  transform: translate(-50%, -50%);
+}
+.pin--left { transform: translate(0, -50%); }
+
+.label {
+  display: inline-block;
+  font: 600 max(11px, 1.05cqw)/1.2 var(--sans);
+  color: var(--espresso);
+  background: rgba(251, 245, 234, .94);
+  padding: .4em .8em;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(43, 27, 20, .14);
+}
+.label b { font-weight: 700; }
+.legend .label i {
+  display: inline-block; width: .8em; height: .8em; margin-right: .45em; vertical-align: -.05em;
+  border-radius: 50%; background: var(--c);
+}
+
+/* ---------- scene 0 / 11: steam ---------- */
+.steam path { fill: none; stroke: #fff; stroke-opacity: .8; stroke-width: 12; stroke-linecap: round; }
+.scroll-cue { display: none; }
+
+/* ---------- scene 1: map ---------- */
+.map text { font: 600 24px var(--sans); fill: var(--espresso); }
+.map text.small { font-size: 19px; font-style: italic; font-weight: 400; }
+.map__bg { fill: var(--cream); opacity: .95; }
+.map__grid { stroke: #E7D9C0; stroke-width: 2; fill: none; }
+.map__eq { stroke: var(--honey); stroke-width: 2; stroke-dasharray: 6 8; fill: none; }
+.trail path { fill: none; stroke: var(--cherry); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 15; }
+.trail-mask { fill: none; stroke: #fff; stroke-width: 24; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.node { fill: var(--espresso); }
+.node--start { fill: var(--cherry); }
+
+/* ---------- scene 2: globe and altitude ---------- */
+.globe__land { fill: #6E9A63; }
+.globe__belt { fill: var(--honey); opacity: .5; }
+.globe__tropic { stroke: var(--cream); stroke-width: 3; stroke-dasharray: 10 8; fill: none; }
+.globe__equator { stroke: var(--cream); stroke-width: 3; fill: none; }
+.globe__lead { stroke: var(--espresso); stroke-opacity: .5; stroke-width: 3; fill: none; }
+.globe__labels text { font: 600 30px var(--sans); fill: var(--espresso); dominant-baseline: middle; }
+.alt-flag path { stroke: var(--espresso); stroke-width: 5; fill: none; }
+.alt-flag .flag { fill: var(--cherry); stroke: none; }
+
+/* ---------- scene 3: cherry cross-section ---------- */
+.cherry__layer > path:first-child { fill: var(--c); }
+.cherry__stem { fill: none; stroke: #4A2E1B; stroke-width: 10; stroke-linecap: round; }
+.cherry__shine { fill: none; stroke: #fff; stroke-opacity: .4; stroke-width: 10; stroke-linecap: round; }
+.cherry__crease { fill: none; stroke: var(--espresso); stroke-opacity: .4; stroke-width: 6; stroke-linecap: round; }
+.cherry__leads path { stroke: var(--espresso); stroke-opacity: .55; stroke-width: 3; stroke-dasharray: 4 6; fill: none; }
+
+/* ---------- scene 4: ripening ---------- */
+.ripen__cherry path { stroke: #4A2E1B; stroke-width: 5; fill: none; }
+
+/* ---------- scene 5: processing ---------- */
+.process__path { fill: none; stroke: #B08A57; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 1 1; }
+.process__bean { opacity: 0; }
+.process__bean ellipse { fill: #8FA060; }
+.process__bean path { fill: none; stroke: var(--espresso); stroke-opacity: .5; stroke-width: 3; }
+
+/* ---------- scene 7: roasting ---------- */
+.scene--dark .stage { background: var(--espresso); }
+.roast-scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: .4rem; list-style: none; margin: 1.25rem 0 0; padding: 0; font-size: .75rem; text-align: center; }
+.roast-scale li { display: flex; flex-direction: column; gap: .3rem; }
+.roast-scale li::before { content: ''; height: 1.4rem; border-radius: .4rem; background: var(--c); transition: box-shadow .2s; }
+.roast-scale li.is-active { font-weight: 700; }
+.roast-scale li.is-active::before { box-shadow: 0 0 0 3px var(--parchment), 0 0 0 6px var(--honey); }
+
+/* ---------- scene 8: brewing ---------- */
+.pour__stream { fill: none; stroke: #7FA9BC; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 1; }
+.pour__drip { fill: none; stroke: var(--roast); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1 1; }
+
+.dials { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.dial {
+  position: absolute;
+  left: calc((var(--x) - 75) / 1920 * 100%);
+  top: calc(830 / 1080 * 100%);
+  width: calc(150 / 1920 * 100%);
+  display: flex; flex-direction: column; align-items: center; gap: .5cqw;
+}
+.dial svg { width: 100%; height: auto; display: block; }
+.dial__face { fill: var(--cream); stroke: var(--honey); stroke-width: 4; }
+.dial__ticks { stroke: var(--roast); stroke-width: 3; stroke-linecap: round; }
+.dial__needle path { stroke: var(--cherry); stroke-width: 6; stroke-linecap: round; }
+.dial__needle circle { fill: var(--espresso); }
+
+.ratio { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(107, 66, 38, .2); font-size: .95rem; }
+.ratio label { display: flex; justify-content: space-between; font-weight: 600; }
+.ratio output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ratio input { width: 100%; margin: .6rem 0 .5rem; accent-color: var(--cherry); }
+.meter { position: relative; height: .6rem; border-radius: 999px; background: linear-gradient(90deg, var(--espresso), var(--roast) 45%, var(--honey)); }
+.meter__mark {
+  position: absolute; top: 50%; left: 50%; width: 1.1rem; height: 1.1rem; margin: -.55rem 0 0 -.55rem;
+  border-radius: 50%; background: var(--cream); border: 3px solid var(--espresso);
+}
+.meter__ends { display: flex; justify-content: space-between; font-size: .8rem; color: var(--roast); margin-top: .35rem; }
+.ratio__note { margin-top: .5rem; font-size: .9rem; }
+
+/* ---------- scene 9: tasting ---------- */
+.wheel text { font: 600 19px var(--sans); dominant-baseline: middle; text-anchor: middle; pointer-events: none; }
+.wheel .w-center text { font: 700 24px var(--serif); }
+.attributes { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; margin: 1.1rem 0 0; padding: 0; }
+.attributes li { padding: .3rem .8rem; border: 2px solid var(--roast); border-radius: 999px; font-weight: 600; font-size: .9rem; }
+
+/* ---------- scene 10: chain ---------- */
+.chain__people { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.chain__people li {
+  position: absolute; top: 0;
+  left: calc((50 + var(--i) * 440) / 2600 * 100%);
+  width: calc(300 / 2600 * 100%);
+  display: flex; flex-direction: column; align-items: center;
+}
+.chain__people img { display: block; width: 100%; aspect-ratio: 260 / 420; }
+.chain__cup {
+  --k: 5;
+  position: absolute;
+  left: calc((276 + var(--k) * 440) / 2600 * 100%);
+  top: calc(196 / 560 * 100%);
+  width: calc(50 / 2600 * 100%);
+  overflow: visible;
+}
+html:not(.motion) .chain { left: 2%; width: 96%; top: auto; bottom: 3%; height: auto; aspect-ratio: 2600 / 560; }
+
+/* ---------- scene 11: call to action ---------- */
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.btn {
+  display: inline-block; padding: .8em 1.25em; border-radius: 999px;
+  border: 2px solid var(--espresso); color: var(--espresso);
+  font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none;
+  transition: background .15s, color .15s;
+}
+.btn:hover { background: var(--espresso); color: var(--cream); }
+.btn--primary { background: var(--espresso); color: var(--cream); }
+.btn--primary:hover { background: var(--roast); border-color: var(--roast); }
+
+/* ---------- sources ---------- */
+.sources { max-width: 48rem; margin: 0 auto; padding: 4rem 1.25rem 6rem; font-size: .95rem; }
+.sources h2 { font-size: 1.6rem; }
+.sources ul { padding-left: 1.2rem; }
+.sources li { margin-bottom: .4rem; }
+.sources a { color: var(--roast); }
+.sources__note { color: var(--roast); font-size: .85rem; }
+
+/* =====================================================================
+   Motion layout (html.motion): full-screen scenes, sticky stages
+   ===================================================================== */
+.motion main { padding-top: 0; }
+.motion .scene { padding: 0; max-width: none; margin: 0; position: relative; height: 100vh; height: 100svh; }
+.motion .scene--intro { height: 170vh; }
+.motion .scene--hero { height: 280vh; }
+.motion .scene--pan { height: 220vh; }
+.motion .scene__sticky {
+  display: block;
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: hidden;
+  container-type: size;
+}
+.motion .stage {
+  --focus: .55;
+  position: absolute;
+  left: 50%; top: 50%;
+  width: max(100cqw, 177.78cqh);
+  height: max(100cqh, 56.25cqw);
+  aspect-ratio: auto;
+  border-radius: 0;
+  transform: translate(calc(var(--focus) * -100%), -50%);
+}
+.motion .card {
+  position: absolute; z-index: 5;
+  left: clamp(1rem, 5vw, 5rem);
+  top: calc(50% + var(--tracker-h) / 2);
+  transform: translateY(-50%);
+  width: min(30rem, 38vw);
+  max-height: calc(100% - var(--tracker-h) - 2rem);
+  overflow: auto;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  border-radius: 1.25rem;
+  background: rgba(244, 233, 216, .92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 10px 40px rgba(43, 27, 20, .15);
+}
+.motion .card--intro { width: min(34rem, 44vw); }
+
+.motion .scroll-cue {
+  display: flex; flex-direction: column; align-items: center; gap: .3rem;
+  position: absolute; left: 50%; bottom: 1.75rem; transform: translateX(-50%); z-index: 6;
+  font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+}
+.motion .scroll-cue::after {
+  content: ''; width: .9rem; height: .9rem;
+  border-right: 3px solid currentColor; border-bottom: 3px solid currentColor;
+  transform: rotate(45deg);
+  animation: cue 1.6s ease-in-out infinite;
+}
+@keyframes cue { 50% { translate: 0 .45rem; } }
+
+.motion .steam path { stroke-dasharray: 70 50; animation: steam 2.8s linear infinite; }
+.motion .steam path:nth-child(2) { animation-duration: 3.4s; }
+.motion .steam path:nth-child(3) { animation-duration: 3.1s; }
+@keyframes steam { to { stroke-dashoffset: -240; } }
+
+.motion .process__bean { opacity: 1; }
+.motion .chain__cup { --k: 0; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 760px) {
+  .tracker__nav { display: none; }
+  h2 { font-size: 1.65rem; margin-bottom: .6rem; }
+  .label { font-size: max(12px, 1.05cqw); }
+
+  /* the copy becomes a sheet along the bottom; the illustration fills the space above it.
+     js/main.js (fitStages) sizes each stage so its diagram fits that space. */
+  .motion .stage { --focus: var(--focus-m, .62); }
+  .motion .stage.is-fitted { transform: none; }
+  .motion .card, .motion .card--intro {
+    left: 0; right: 0; bottom: 0; top: auto; width: auto;
+    transform: none;
+    max-height: 58%;
+    padding: 1.1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: var(--parchment);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 -6px 24px rgba(43, 27, 20, .14);
+    line-height: 1.5;
+  }
+  .motion .card--intro h1 { font-size: 2.4rem; margin-bottom: .6rem; }
+  .motion .scroll-cue { display: none; }
+  .motion .scene--hero { height: 200vh; }
+  .motion .scene--pan { height: 180vh; }
+
+  .roast-scale { margin-top: .9rem; font-size: .7rem; }
+  .roast-scale li::before { height: 1.1rem; }
+  .ratio { margin-top: .8rem; padding-top: .7rem; }
+  .ratio input { margin: .35rem 0 .3rem; }
+  .attributes { margin-top: .8rem; }
+  .attributes li { font-size: .85rem; padding: .2rem .65rem; }
+  .cta { margin-top: 1rem; }
+
+  /* altitude: labels sit left of their flags so the top one stays on screen */
+  .alt-pins .pin--left { transform: translate(-100%, -50%); top: calc((var(--y) + 30) / 1080 * 100%); }
+  /* processing: lane names sit under their cups instead of beside them */
+  .lanes .pin--left { transform: translate(-50%, 0); left: calc((var(--x) - 68) / 1920 * 100%); top: calc((var(--y) + 62) / 1080 * 100%); }
+}
+@media (max-width: 640px) {
+  .is-optional { display: none; }
+}

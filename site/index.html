@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction to Coffee — from seed to cup</title>
+  <meta name="description" content="Follow one coffee bean from seed to cup: where coffee grows, the cherry, processing, roasting, brewing and tasting.">
+  <meta name="theme-color" content="#F4E9D8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+  <a class="skip" href="#scene-1">Skip the intro</a>
+
+  <header class="tracker">
+    <a class="tracker__home" href="#scene-0">Seed to cup</a>
+    <nav class="tracker__nav" aria-label="Journey">
+      <ol>
+        <li><a href="#scene-1" data-act="1">Where it comes from</a></li>
+        <li><a href="#scene-4" data-act="2">From farm to sack</a></li>
+        <li><a href="#scene-7" data-act="3">Turning seed into flavour</a></li>
+        <li><a href="#scene-10" data-act="4">Closing</a></li>
+      </ol>
+    </nav>
+    <div class="tracker__bar" aria-hidden="true"><div class="tracker__fill"></div><span class="tracker__bean"></span></div>
+  </header>
+
+  <main>
+    <!-- 0. From seed to cup -->
+    <section class="scene scene--intro" id="scene-0" data-act="0" aria-labelledby="h-0">
+      <div class="scene__sticky">
+        <div class="card card--intro">
+          <p class="eyebrow">Introduction to Coffee</p>
+          <h1 id="h-0">From seed to cup</h1>
+          <p>Before it was in your cup, it was a seed on a hillside, thousands of kilometres away. Scroll to follow it home.</p>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <div class="camera">
+            <div class="layer layer--back" data-depth="back"><img src="assets/scene-00/back.svg" alt=""></div>
+            <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-00/mid.svg" alt=""></div>
+            <div class="layer layer--front" data-depth="front"><img src="assets/scene-00/front.svg" alt=""></div>
+            <div class="overlay" data-depth="front">
+              <svg class="fx steam" viewBox="0 0 1920 1080">
+                <path d="M1205,575 C1175,530 1235,490 1205,440 C1180,400 1225,370 1210,330"/>
+                <path d="M1250,570 C1220,520 1285,480 1250,420 C1225,380 1270,340 1255,300"/>
+                <path d="M1295,575 C1265,530 1325,490 1295,445 C1272,405 1315,375 1300,340"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#scene-1"><span>Scroll</span></a>
+      </div>
+    </section>
+
+    <!-- 1. Origins -->
+    <section class="scene" id="scene-1" data-act="1" aria-labelledby="h-1">
+      <div class="scene__sticky">
+        <div class="card">
+          <p class="eyebrow">Where it comes from</p>
+          <h2 id="h-1">Where it began</h2>
+          <p>Legend says an Ethiopian goatherd named Kaldi saw his goats dancing after they ate bright red berries. By the 15th century, Sufi worshippers in Yemen were brewing coffee to stay awake through night prayers. From the port of Mocha, it travelled the world.</p>
+        </div>
+        <div class="stage">
+          <div class="camera">
+            <div class="layer layer--back" data-depth="back"><img src="assets/scene-01/back.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-01/mid.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--front" data-depth="front"><img src="assets/scene-01/front.svg" alt="" loading="lazy"></div>
+            <div class="overlay" data-depth="front" aria-hidden="true">
+              <img class="sprite goat" src="assets/scene-01/goat-a.svg" alt="" loading="lazy" style="--x:1340;--y:1000;--w:250;--h:232">
+              <img class="sprite goat" src="assets/scene-01/goat-b.svg" alt="" loading="lazy" style="--x:1560;--y:1010;--w:220;--h:204">
+              <img class="sprite goat" src="assets/scene-01/goat-c.svg" alt="" loading="lazy" style="--x:1760;--y:995;--w:200;--h:186">
+            </div>
+            <div class="overlay">
+              <svg class="box map" style="--x:1170;--y:110;--w:680;--h:370" viewBox="0 0 680 370" role="img" aria-label="Map: coffee travelled from Ethiopia to Yemen, and from the port of Mocha to Europe, Asia and the Americas.">
+                <defs>
+                  <mask id="m-1" maskUnits="userSpaceOnUse"><path class="trail-mask" pathLength="1" d="M370,250 Q392,226 424,214"/></mask>
+                  <mask id="m-2" maskUnits="userSpaceOnUse"><path class="trail-mask" pathLength="1" d="M424,214 Q392,150 340,104"/></mask>
+                  <mask id="m-3" maskUnits="userSpaceOnUse"><path class="trail-mask" pathLength="1" d="M424,214 Q492,166 556,152"/></mask>
+                  <mask id="m-4" maskUnits="userSpaceOnUse"><path class="trail-mask" pathLength="1" d="M340,104 Q226,58 118,194"/></mask>
+                </defs>
+                <rect class="map__bg" x="0" y="0" width="680" height="370" rx="20"/>
+                <path class="map__grid" d="M0,74H680M0,148H680M0,222H680M0,296H680M85,0V370M170,0V370M255,0V370M340,0V370M425,0V370M510,0V370M595,0V370"/>
+                <path class="map__eq" d="M0,262H680"/>
+                <g class="trail">
+                  <path mask="url(#m-1)" d="M370,250 Q392,226 424,214"/>
+                  <path mask="url(#m-2)" d="M424,214 Q392,150 340,104"/>
+                  <path mask="url(#m-3)" d="M424,214 Q492,166 556,152"/>
+                  <path mask="url(#m-4)" d="M340,104 Q226,58 118,194"/>
+                </g>
+                <g class="map__nodes">
+                  <circle cx="370" cy="250" r="11" class="node node--start"/>
+                  <circle cx="424" cy="214" r="8" class="node"/>
+                  <circle cx="340" cy="104" r="8" class="node"/>
+                  <circle cx="556" cy="152" r="8" class="node"/>
+                  <circle cx="118" cy="194" r="8" class="node"/>
+                </g>
+                <g class="map__labels">
+                  <text x="370" y="290" text-anchor="middle">Ethiopia</text>
+                  <text x="444" y="248">Yemen</text>
+                  <text x="444" y="270" class="small">Mocha</text>
+                  <text x="340" y="80" text-anchor="middle">Europe</text>
+                  <text x="572" y="146">Asia</text>
+                  <text x="118" y="232" text-anchor="middle">the Americas</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The Coffee Belt -->
+    <section class="scene" id="scene-2" data-act="1" aria-labelledby="h-2">
+      <div class="scene__sticky">
+        <div class="card">
+          <p class="eyebrow">Where it comes from</p>
+          <h2 id="h-2">The Coffee Belt</h2>
+          <p>Coffee grows in a band around the equator, between the Tropics of Cancer and Capricorn. Arabica prefers roughly 1,000 to 2,000&nbsp;m, where cool nights slow the cherry down and give it time to build more complex flavour.</p>
+        </div>
+        <div class="stage">
+          <div class="camera">
+            <div class="layer layer--back" data-depth="back"><img src="assets/scene-02/back.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-02/mid.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--front is-optional" data-depth="front"><img src="assets/scene-02/front.svg" alt="" loading="lazy"></div>
+            <div class="overlay">
+              <svg class="fx globe" viewBox="0 0 1920 1080" role="img" aria-label="Globe with the coffee belt highlighted between the Tropic of Cancer and the Tropic of Capricorn.">
+                <defs><clipPath id="globe-clip"><circle cx="1040" cy="330" r="190"/></clipPath></defs>
+                <circle cx="1040" cy="330" r="204" fill="#fff" opacity=".35"/>
+                <circle cx="1040" cy="330" r="190" fill="#8FB3C4"/>
+                <g clip-path="url(#globe-clip)">
+                  <g class="globe__land">
+                    <g id="land-unit">
+                      <ellipse cx="520" cy="230" rx="70" ry="44"/><ellipse cx="560" cy="330" rx="38" ry="80"/><ellipse cx="660" cy="200" rx="60" ry="34"/>
+                      <ellipse cx="700" cy="380" rx="44" ry="56"/><ellipse cx="780" cy="270" rx="34" ry="28"/><ellipse cx="820" cy="420" rx="30" ry="20"/>
+                    </g>
+                    <use href="#land-unit" x="380"/><use href="#land-unit" x="760"/>
+                  </g>
+                  <rect class="globe__belt" x="840" y="255" width="400" height="150"/>
+                  <path class="globe__tropic" d="M840,255H1240M840,405H1240"/>
+                  <path class="globe__equator" d="M840,330H1240"/>
+                </g>
+                <circle cx="1040" cy="330" r="190" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>
+                <path class="globe__lead" d="M1215,262H1262M1230,330H1262M1215,405H1262"/>
+                <g class="globe__labels">
+                  <text x="1272" y="262">Tropic of Cancer</text>
+                  <text x="1272" y="330">Equator</text>
+                  <text x="1272" y="405">Tropic of Capricorn</text>
+                </g>
+              </svg>
+            </div>
+            <div class="overlay" data-depth="mid">
+              <svg class="fx altitude" viewBox="0 0 1920 1080" aria-hidden="true">
+                <g class="alt-flag"><path d="M1300,720V630"/><path class="flag" d="M1300,630 l46,14 l-46,14Z"/></g>
+                <g class="alt-flag"><path d="M1550,560V470"/><path class="flag" d="M1550,470 l46,14 l-46,14Z"/></g>
+                <g class="alt-flag"><path d="M1750,420V330"/><path class="flag" d="M1750,330 l46,14 l-46,14Z"/></g>
+                <g class="thermo">
+                  <path d="M1846,150 a26,26 0 1 0 22,40 a20,20 0 1 1 -22,-40Z" fill="#FBF5EA"/>
+                  <rect x="1838" y="214" width="16" height="70" rx="8" fill="#FBF5EA"/><circle cx="1846" cy="290" r="15" fill="#FBF5EA"/>
+                  <rect x="1842" y="254" width="8" height="34" rx="4" fill="#8FB3C4"/><circle cx="1846" cy="290" r="9" fill="#8FB3C4"/>
+                </g>
+              </svg>
+              <ul class="pins alt-pins" aria-label="Altitude markers">
+                <li class="pin pin--left" style="--x:1290;--y:600"><span class="label">1,000 m</span></li>
+                <li class="pin pin--left" style="--x:1540;--y:440"><span class="label">1,500 m</span></li>
+                <li class="pin pin--left" style="--x:1740;--y:300"><span class="label">2,000 m</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Plant and cherry (pinned hero) -->
+    <section class="scene scene--hero" id="scene-3" data-act="1" aria-labelledby="h-3">
+      <div class="scene__sticky">
+        <div class="card">
+          <p class="eyebrow">Where it comes from</p>
+          <h2 id="h-3">A seed inside a fruit</h2>
+          <p>Arabica makes up more than half of the world's coffee and tastes sweeter and more aromatic. Robusta is hardier and more bitter, with about twice the caffeine. The bean is the seed of a cherry, and most cherries hold two.</p>
+        </div>
+        <div class="stage">
+          <div class="camera">
+            <div class="layer layer--back" data-depth="back"><img src="assets/scene-03/back.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-03/mid.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--front is-optional" data-depth="front"><img src="assets/scene-03/front.svg" alt="" loading="lazy"></div>
+            <div class="overlay">
+              <svg class="fx cherry" viewBox="0 0 1920 1080" role="img" aria-label="Cross-section of a coffee cherry, opened out layer by layer from the skin to the bean.">
+                <g class="cherry__layer" style="--c:#B5382F"><path d="M1140,392 A230,248 0 0 0 1140,888 Z"/><path class="cherry__stem" d="M1140,392 C1134,360 1150,338 1176,328"/><path class="cherry__shine" d="M1010,520 C1020,470 1050,440 1080,428"/></g>
+                <g class="cherry__layer" style="--c:#E7A08A"><path d="M1250,424 A200,216 0 0 0 1250,856 Z"/></g>
+                <g class="cherry__layer" style="--c:#F1D58A"><path d="M1360,456 A170,184 0 0 0 1360,824 Z" opacity=".92"/></g>
+                <g class="cherry__layer" style="--c:#EFE3C6"><path d="M1470,494 A135,146 0 0 0 1470,786 Z"/></g>
+                <g class="cherry__layer" style="--c:#D4D8CE"><path d="M1580,510 A120,130 0 0 0 1580,770 Z"/></g>
+                <g class="cherry__layer" style="--c:#B9B27A"><path d="M1690,523 A108,117 0 0 0 1690,757 Z"/><path class="cherry__crease" d="M1690,560 C1650,600 1690,660 1650,720"/></g>
+                <g class="cherry__leads">
+                  <path d="M980,385V500"/><path d="M1120,895V770"/><path d="M1262,385V530"/>
+                  <path d="M1397,895V740"/><path d="M1521,385V560"/><path d="M1636,895V720"/>
+                </g>
+              </svg>
+              <ol class="pins" aria-label="Layers of the cherry, from the outside in">
+                <li class="pin" style="--x:980;--y:355"><span class="label">Skin</span></li>
+                <li class="pin" style="--x:1120;--y:925"><span class="label">Pulp</span></li>
+                <li class="pin" style="--x:1262;--y:355"><span class="label">Mucilage</span></li>
+                <li class="pin" style="--x:1397;--y:925"><span class="label">Parchment</span></li>
+                <li class="pin" style="--x:1521;--y:355"><span class="label">Silverskin</span></li>
+                <li class="pin" style="--x:1636;--y:925"><span class="label">Bean</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Harvest -->
+    <section class="scene" id="scene-4" data-act="2" aria-labelledby="h-4">
+      <div class="scene__sticky">
+        <div class="card">
+          <p class="eyebrow">From farm to sack</p>
+          <h2 id="h-4">Picking by hand</h2>
+          <p>Cherries on one branch ripen at different times. In selective picking, workers return again and again for only the ripe red ones. Strip picking takes everything at once: faster, but the quality is mixed.</p>
+        </div>
+        <div class="stage">
+          <div class="camera">
+            <div class="layer layer--back" data-depth="back"><img src="assets/scene-04/back.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-04/mid.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--front" data-depth="front"><img src="assets/scene-04/front.svg" alt="" loading="lazy"></div>
+            <div class="overlay" data-depth="front">
+              <svg class="fx ripen" viewBox="0 0 1920 1080" role="img" aria-label="A branch with cherries at different stages: green and unripe, yellow and ripening, red and ripe.">
+                <g class="ripen__cherry" data-final="#B5382F" data-drop="1500,912"><path d="M1870,346V368"/><circle cx="1870" cy="390" r="23" fill="#B5382F"/></g>
+                <g class="ripen__cherry" data-final="#B5382F" data-drop="1560,904"><path d="M1795,358V380"/><circle cx="1795" cy="402" r="23" fill="#B5382F"/></g>
+                <g class="ripen__cherry" data-final="#A83229" data-drop="1620,914"><path d="M1720,374V396"/><circle cx="1720" cy="418" r="23" fill="#A83229"/></g>
+                <g class="ripen__cherry" data-final="#D2652C"><path d="M1640,394V416"/><circle cx="1640" cy="438" r="23" fill="#D2652C"/></g>
+                <g class="ripen__cherry" data-final="#D9A441"><path d="M1560,416V438"/><circle cx="1560" cy="460" r="23" fill="#D9A441"/></g>
+                <g class="ripen__cherry" data-final="#C9B04A"><path d="M1480,440V462"/><circle cx="1480" cy="484" r="23" fill="#C9B04A"/></g>
+                <g class="ripen__cherry" data-final="#8FAA4E"><path d="M1400,464V486"/><circle cx="1400" cy="508" r="23" fill="#8FAA4E"/></g>
+                <g class="ripen__cherry" data-final="#7DA34F"><path d="M1320,489V511"/><circle cx="1320" cy="533" r="23" fill="#7DA34F"/></g>
+                <g class="ripen__cherry" data-final="#6E9A4A"><path d="M1250,514V536"/><circle cx="1250" cy="558" r="23" fill="#6E9A4A"/></g>
+              </svg>
+            </div>
+            <div class="overlay">
+              <ul class="pins legend" aria-label="Ripeness">
+                <li class="pin" style="--x:1290;--y:650"><span class="label"><i style="--c:#7DA34F"></i>Unripe</span></li>
+                <li class="pin" style="--x:1530;--y:650"><span class="label"><i style="--c:#D9A441"></i>Ripening</span></li>
+                <li class="pin" style="--x:1780;--y:650"><span class="label"><i style="--c:#B5382F"></i>Ripe</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Processing (pinned hero) -->
+    <section class="scene scene--hero" id="scene-5" data-act="2" aria-labelledby="h-5">
+      <div class="scene__sticky">
+        <div class="card">
+          <p class="eyebrow">From farm to sack</p>
+          <h2 id="h-5">Three ways to free a bean</h2>
+          <p>Washed coffee has the fruit removed before drying, and tastes clean and bright. Natural coffee dries inside the whole cherry, and tastes fruity and heavy. Honey coffee keeps some of the sticky mucilage, and lands sweetly in between.</p>
+        </div>
+        <div class="stage" style="--focus-m:.68">
+          <div class="camera">
+            <div class="layer layer--back" data-depth="back"><img src="assets/scene-05/back.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-05/mid.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--front is-optional" data-depth="front"><img src="assets/scene-05/front.svg" alt="" loading="lazy"></div>
+            <div class="overlay">
+              <svg class="fx process" viewBox="0 0 1920 1080" role="img" aria-label="One path splits into three: washed, honey and natural processing, each ending in its own cup.">
+                <path class="process__path process__trunk" pathLength="1" d="M860,560 L1040,560"/>
+                <path class="process__path" pathLength="1" d="M1040,560 C1180,560 1220,300 1480,300"/>
+                <path class="process__path" pathLength="1" d="M1040,560 L1480,560"/>
+                <path class="process__path" pathLength="1" d="M1040,560 C1180,560 1220,820 1480,820"/>
+                <!-- lane icons -->
+                <g class="process__icon"><rect x="1300" y="214" width="96" height="56" rx="10" fill="#8FB3C4"/><path d="M1308,236 q10,-8 20,0 t20,0 t20,0 t20,0" stroke="#fff" stroke-width="5" fill="none"/><path d="M1348,180 c-12,16 -12,24 0,24 c12,0 12,-8 0,-24Z" fill="#8FB3C4"/></g>
+                <g class="process__icon"><ellipse cx="1348" cy="512" rx="30" ry="21" fill="#E8D9B0"/><path d="M1324,505 c12,-8 30,-6 48,4 v14 c-16,8 -34,8 -48,-2Z" fill="#D9A441" opacity=".85"/><path d="M1380,470 c-10,14 -10,22 0,22 c10,0 10,-8 0,-22Z" fill="#D9A441"/></g>
+                <g class="process__icon"><circle cx="1348" cy="772" r="32" fill="#6E2A22"/><path d="M1326,760 q10,8 20,-2 q10,10 22,2 M1330,786 q12,-6 22,2 q8,-8 16,-2" stroke="#4A1D18" stroke-width="4" fill="none"/><path d="M1348,740 c-2,-10 4,-16 12,-18" stroke="#4A2E1B" stroke-width="5" fill="none"/></g>
+                <!-- cups -->
+                <g class="process__cup"><path d="M1500,272 h88 c0,40 -16,58 -44,58 c-28,0 -44,-18 -44,-58Z" fill="#FBF5EA"/><ellipse cx="1544" cy="272" rx="44" ry="9" fill="#C9A06A"/><path d="M1586,286 c22,0 22,26 -4,26" stroke="#FBF5EA" stroke-width="8" fill="none"/></g>
+                <g class="process__cup"><path d="M1500,532 h88 c0,40 -16,58 -44,58 c-28,0 -44,-18 -44,-58Z" fill="#FBF5EA"/><ellipse cx="1544" cy="532" rx="44" ry="9" fill="#A8743C"/><path d="M1586,546 c22,0 22,26 -4,26" stroke="#FBF5EA" stroke-width="8" fill="none"/></g>
+                <g class="process__cup"><path d="M1500,792 h88 c0,40 -16,58 -44,58 c-28,0 -44,-18 -44,-58Z" fill="#FBF5EA"/><ellipse cx="1544" cy="792" rx="44" ry="9" fill="#6E3A2A"/><path d="M1586,806 c22,0 22,26 -4,26" stroke="#FBF5EA" stroke-width="8" fill="none"/></g>
+                <!-- travelling beans (motion only) -->
+                <g class="process__bean" data-to="#E8D9B0"><ellipse rx="18" ry="13"/><path d="M-14,1 C-5,-5 5,6 14,-1"/></g>
+                <g class="process__bean" data-to="#D9A441"><ellipse rx="18" ry="13"/><path d="M-14,1 C-5,-5 5,6 14,-1"/></g>
+                <g class="process__bean" data-to="#7A2A22"><ellipse rx="18" ry="13"/><path d="M-14,1 C-5,-5 5,6 14,-1"/></g>
+              </svg>
+              <ul class="pins lanes" aria-label="Processing methods">
+                <li class="pin pin--left" style="--x:1612;--y:300"><span class="label"><b>Washed</b> — clean, bright</span></li>
+                <li class="pin pin--left" style="--x:1612;--y:560"><span class="label"><b>Honey</b> — sweet, rounded</span></li>
+                <li class="pin pin--left" style="--x:1612;--y:820"><span class="label"><b>Natural</b> — fruity, heavy</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Drying, milling and export -->
+    <section class="scene" id="scene-6" data-act="2" aria-labelledby="h-6">
+      <div class="scene__sticky">
+        <div class="card">
+          <p class="eyebrow">From farm to sack</p>
+          <h2 id="h-6">Dried, sorted, shipped</h2>
+          <p>Coffee dries for one to four weeks on patios or raised beds, depending on the process and the weather. Milling strips off the parchment, and the beans are sorted by size, density and defects. Then they travel the world green, usually in 60&nbsp;kg jute sacks.</p>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <div class="camera">
+            <div class="layer layer--back" data-depth="back"><img src="assets/scene-06/back.svg" alt="" loading="lazy"></div>
+            <div class="overlay" data-depth="back"><img class="sprite ship" src="assets/scene-06/ship.svg" alt="" loading="lazy" style="--x:1460;--y:512;--w:330;--h:110"></div>
+            <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-06/mid.svg" alt="" loading="lazy"></div>
+            <div class="overlay" data-depth="mid"><img class="sprite rake" src="assets/scene-06/rake.svg" alt="" loading="lazy" style="--x:1180;--y:800;--w:120;--h:315"></div>
+            <div class="layer layer--front" data-depth="front"><img src="assets/scene-06/front.svg" alt="" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Roasting (pinned hero) -->
+    <section class="scene scene--hero scene--dark" id="scene-7" data-act="3" aria-labelledby="h-7">
+      <div class="scene__sticky">
+        <div class="card">
+          <p class="eyebrow">Turning seed into flavour</p>
+          <h2 id="h-7">Fire makes flavour</h2>
+          <p>Heat turns hard green seeds into brittle brown beans, as sugars and amino acids react to create hundreds of aroma compounds. Close to 200&nbsp;°C, the beans crack audibly: this is first crack. A light roast shows off where the coffee grew, while a dark roast tastes more of the roast itself.</p>
+          <ol class="roast-scale" aria-label="Roast scale, from green to dark">
+            <li style="--c:#8FA060">Green</li>
+            <li style="--c:#D8C36A">Yellow</li>
+            <li style="--c:#B07A45">Cinnamon</li>
+            <li style="--c:#8A5A32">Light</li>
+            <li style="--c:#6B4226">Medium</li>
+            <li style="--c:#3A2418">Dark</li>
+          </ol>
+        </div>
+        <div class="stage" style="--focus-m:.65">
+          <div class="camera">
+            <div class="layer layer--back" data-depth="back"><img src="assets/scene-07/back.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-07/mid.svg" alt="" loading="lazy"></div>
+            <div class="overlay" data-depth="mid">
+              <svg class="fx roast" viewBox="0 0 1920 1080" role="img" aria-label="Beans tumbling in a roaster drum, changing from green to yellow to brown.">
+                <defs>
+                  <clipPath id="drum-clip"><circle cx="1250" cy="520" r="296"/></clipPath>
+                  <symbol id="r-bean" viewBox="-40 -30 80 60" overflow="visible"><ellipse rx="34" ry="24"/><path d="M-27,2 C-10,-10 10,12 27,-2" fill="none" stroke="#2B1B14" stroke-opacity=".45" stroke-width="5"/></symbol>
+                </defs>
+                <g clip-path="url(#drum-clip)">
+                  <g class="roast__beans">
+                    <use class="r-bean" href="#r-bean" x="1060" y="610" width="80" height="60" fill="#6B4226"/>
+                    <use class="r-bean" href="#r-bean" x="1150" y="660" width="80" height="60" fill="#6B4226" transform="rotate(30 1190 690)"/>
+                    <use class="r-bean" href="#r-bean" x="1250" y="680" width="80" height="60" fill="#6B4226"/>
+                    <use class="r-bean" href="#r-bean" x="1350" y="630" width="80" height="60" fill="#6B4226" transform="rotate(-40 1390 660)"/>
+                    <use class="r-bean" href="#r-bean" x="1410" y="530" width="80" height="60" fill="#6B4226" transform="rotate(70 1450 560)"/>
+                    <use class="r-bean" href="#r-bean" x="1000" y="500" width="80" height="60" fill="#6B4226" transform="rotate(-20 1040 530)"/>
+                    <use class="r-bean" href="#r-bean" x="1090" y="430" width="80" height="60" fill="#6B4226" transform="rotate(50 1130 460)"/>
+                    <use class="r-bean" href="#r-bean" x="1210" y="480" width="80" height="60" fill="#6B4226"/>
+                    <use class="r-bean" href="#r-bean" x="1310" y="550" width="80" height="60" fill="#6B4226" transform="rotate(15 1350 580)"/>
+                    <use class="r-bean" href="#r-bean" x="1170" y="580" width="80" height="60" fill="#6B4226" transform="rotate(-60 1210 610)"/>
+                    <use class="r-bean" href="#r-bean" x="1380" y="380" width="80" height="60" fill="#6B4226" transform="rotate(35 1420 410)"/>
+                    <use class="r-bean" href="#r-bean" x="1040" y="330" width="80" height="60" fill="#6B4226" transform="rotate(-35 1080 360)"/>
+                    <use class="r-bean" href="#r-bean" x="1270" y="320" width="80" height="60" fill="#6B4226" transform="rotate(80 1310 350)"/>
+                    <use class="r-bean" href="#r-bean" x="1190" y="260" width="80" height="60" fill="#6B4226"/>
+                  </g>
+                </g>
+                <g class="roast__burst">
+                  <path d="M1580,260 l18,-52 l14,46 l48,-22 l-28,42 l50,14 l-50,12 l26,44 l-46,-22 l-14,48 l-18,-50 l-46,22 l28,-42 l-50,-14 l50,-12 l-26,-44Z" fill="#D9A441"/>
+                  <path d="M1540,200 l-30,-30 M1650,190 l26,-34 M1670,300 l38,14 M1530,320 l-34,22" stroke="#F4E9D8" stroke-width="6" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <ul class="pins">
+                <li class="pin roast__label" style="--x:1530;--y:400"><span class="label">First crack</span></li>
+              </ul>
+            </div>
+            <div class="layer layer--front is-optional" data-depth="front"><img src="assets/scene-07/front.svg" alt="" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Brewing -->
+    <section class="scene" id="scene-8" data-act="3" aria-labelledby="h-8">
+      <div class="scene__sticky">
+        <div class="card">
+          <p class="eyebrow">Turning seed into flavour</p>
+          <h2 id="h-8">Four dials in every cup</h2>
+          <p>Grind size, coffee-to-water ratio, water temperature and contact time decide what ends up in the cup. Espresso uses a fine grind and pressure. A pour-over uses a medium grind and gravity.</p>
+          <div class="ratio">
+            <label for="ratio">Try the ratio <output id="ratio-out" for="ratio">1:15</output></label>
+            <input type="range" id="ratio" min="12" max="18" step="0.5" value="15">
+            <div class="meter" aria-hidden="true"><span class="meter__mark"></span></div>
+            <div class="meter__ends" aria-hidden="true"><span>Stronger</span><span>Lighter</span></div>
+            <p class="ratio__note"><output id="ratio-dose">17 g</output> of coffee for 250 g of water</p>
+          </div>
+        </div>
+        <div class="stage" style="--focus-m:.6">
+          <div class="camera">
+            <div class="layer layer--back" data-depth="back"><img src="assets/scene-08/back.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-08/mid.svg" alt="" loading="lazy"></div>
+            <div class="overlay" data-depth="mid" aria-hidden="true">
+              <svg class="fx pour" viewBox="0 0 1920 1080">
+                <path class="pour__stream" pathLength="1" d="M1112,480 C1124,500 1146,526 1150,568"/>
+                <path class="pour__drip" pathLength="1" d="M1150,642 L1150,700"/>
+              </svg>
+            </div>
+            <div class="layer layer--front is-optional" data-depth="front"><img src="assets/scene-08/front.svg" alt="" loading="lazy"></div>
+            <div class="overlay">
+              <ul class="dials" aria-label="The four brewing variables">
+                <li class="dial" style="--x:1000" data-angle="-50"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" class="dial__face"/><path class="dial__ticks" d="M0,-40V-33M28,-28L23,-23M40,0H33M28,28L23,23M-28,28L-23,23M-40,0H-33M-28,-28L-23,-23"/><g class="dial__needle" transform="rotate(-50)"><path d="M0,6V-34"/><circle r="7"/></g></svg><span class="label">Grind</span></li>
+                <li class="dial" style="--x:1210" data-angle="20"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" class="dial__face"/><path class="dial__ticks" d="M0,-40V-33M28,-28L23,-23M40,0H33M28,28L23,23M-28,28L-23,23M-40,0H-33M-28,-28L-23,-23"/><g class="dial__needle" transform="rotate(20)"><path d="M0,6V-34"/><circle r="7"/></g></svg><span class="label">Ratio</span></li>
+                <li class="dial" style="--x:1420" data-angle="80"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" class="dial__face"/><path class="dial__ticks" d="M0,-40V-33M28,-28L23,-23M40,0H33M28,28L23,23M-28,28L-23,23M-40,0H-33M-28,-28L-23,-23"/><g class="dial__needle" transform="rotate(80)"><path d="M0,6V-34"/><circle r="7"/></g></svg><span class="label">Temperature</span></li>
+                <li class="dial" style="--x:1630" data-angle="-10"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" class="dial__face"/><path class="dial__ticks" d="M0,-40V-33M28,-28L23,-23M40,0H33M28,28L23,23M-28,28L-23,23M-40,0H-33M-28,-28L-23,-23"/><g class="dial__needle" transform="rotate(-10)"><path d="M0,6V-34"/><circle r="7"/></g></svg><span class="label">Time</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Tasting (pinned hero) -->
+    <section class="scene scene--hero" id="scene-9" data-act="3" aria-labelledby="h-9">
+      <div class="scene__sticky">
+        <div class="card">
+          <p class="eyebrow">Turning seed into flavour</p>
+          <h2 id="h-9">Tasting like a pro</h2>
+          <p>Professionals taste coffee by cupping. They judge its aroma, acidity, sweetness, body and aftertaste, and use a flavour wheel to put words to what they find.</p>
+          <ul class="attributes" aria-label="What tasters judge">
+            <li>Aroma</li><li>Acidity</li><li>Sweetness</li><li>Body</li><li>Aftertaste</li>
+          </ul>
+        </div>
+        <div class="stage" style="--focus-m:.7">
+          <div class="camera">
+            <div class="layer layer--back" data-depth="back"><img src="assets/scene-09/back.svg" alt="" loading="lazy"></div>
+            <div class="overlay">
+              <svg class="fx wheel" viewBox="0 0 1920 1080" role="img" aria-label="A simplified flavour wheel: fruity, floral, sweet, nutty and cocoa, spice and roasted, each with two example flavours."></svg>
+            </div>
+            <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-09/mid.svg" alt="" loading="lazy"></div>
+            <div class="overlay" data-depth="mid" aria-hidden="true">
+              <svg class="fx spoon" viewBox="0 0 1920 1080">
+                <g class="spoon__g"><path d="M1722,540 L1680,700" stroke="#B9BDB8" stroke-width="12" stroke-linecap="round"/><ellipse cx="1676" cy="716" rx="22" ry="14" fill="#B9BDB8" transform="rotate(-15 1676 716)"/></g>
+              </svg>
+            </div>
+            <div class="layer layer--front is-optional" data-depth="front"><img src="assets/scene-09/front.svg" alt="" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Many hands -->
+    <section class="scene scene--pan" id="scene-10" data-act="4" aria-labelledby="h-10">
+      <div class="scene__sticky">
+        <div class="card">
+          <p class="eyebrow">Closing</p>
+          <h2 id="h-10">Many hands</h2>
+          <p>About 12.5 million farms grow the world's coffee, and most are small family plots. Specialty coffee aims to pay for quality, so the people at the start of the chain can keep growing it.</p>
+        </div>
+        <div class="stage">
+          <div class="camera">
+            <div class="layer layer--back" data-depth="back"><img src="assets/scene-10/back.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-10/mid.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--front is-optional" data-depth="front"><img src="assets/scene-10/front.svg" alt="" loading="lazy"></div>
+            <div class="overlay">
+              <div class="box chain" style="--x:760;--y:500;--w:2600;--h:560">
+              <ol class="chain__people" aria-label="The people who bring coffee to your cup">
+                <li style="--i:0"><img src="assets/scene-10/farmer.svg" alt="" loading="lazy"><span class="label">Farmer</span></li>
+                <li style="--i:1"><img src="assets/scene-10/processor.svg" alt="" loading="lazy"><span class="label">Processor</span></li>
+                <li style="--i:2"><img src="assets/scene-10/exporter.svg" alt="" loading="lazy"><span class="label">Exporter</span></li>
+                <li style="--i:3"><img src="assets/scene-10/roaster.svg" alt="" loading="lazy"><span class="label">Roaster</span></li>
+                <li style="--i:4"><img src="assets/scene-10/barista.svg" alt="" loading="lazy"><span class="label">Barista</span></li>
+                <li style="--i:5"><img src="assets/scene-10/you.svg" alt="" loading="lazy"><span class="label">You</span></li>
+              </ol>
+                <svg class="chain__cup" viewBox="0 0 60 50" aria-hidden="true"><path d="M6,10 h40 c0,22 -8,32 -20,32 c-12,0 -20,-10 -20,-32Z" fill="#FBF5EA"/><path d="M45,16 c12,0 12,16 -2,16" stroke="#FBF5EA" stroke-width="5" fill="none"/><ellipse cx="26" cy="10" rx="20" ry="4" fill="#6B4226"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Your cup -->
+    <section class="scene scene--outro" id="scene-11" data-act="4" aria-labelledby="h-11">
+      <div class="scene__sticky">
+        <div class="card card--intro">
+          <p class="eyebrow">Closing</p>
+          <h2 id="h-11">Your cup</h2>
+          <p>Seed, cherry, sun, fire, water and many hands went into this cup. Taste it slowly.</p>
+          <div class="cta">
+            <!-- TODO: café link and course link depend on the plan's open questions (main reader, café name). -->
+            <a class="btn btn--primary" href="#">Visit the café</a>
+            <a class="btn" href="https://sca.coffee/">Start the SCA Introduction to Coffee course</a>
+          </div>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <div class="camera">
+            <div class="layer layer--back" data-depth="back"><img src="assets/scene-00/back.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-00/mid.svg" alt="" loading="lazy"></div>
+            <div class="layer layer--front" data-depth="front"><img src="assets/scene-00/front.svg" alt="" loading="lazy"></div>
+            <div class="overlay" data-depth="front">
+              <svg class="fx steam" viewBox="0 0 1920 1080">
+                <path d="M1205,575 C1175,530 1235,490 1205,440 C1180,400 1225,370 1210,330"/>
+                <path d="M1250,570 C1220,520 1285,480 1250,420 C1225,380 1270,340 1255,300"/>
+                <path d="M1295,575 C1265,530 1325,490 1295,445 C1272,405 1315,375 1300,340"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sources">
+    <h2>Sources</h2>
+    <ul>
+      <li>Altitude: <a href="https://simonandbearns.coffee/en/blogs/kaffeeblog/coffee-terroir-how-altitude-and-climate-shape-flavor">Simon &amp; Bearns</a>, <a href="https://www.seattlecoffeegear.com/blogs/learning-center/coffee-growing-altitude">Seattle Coffee Gear</a></li>
+      <li>Arabica's share: <a href="https://www.fao.org/coffee/en/">FAO</a>, <a href="https://ukragroconsult.com/en/news/usda-forecasts-record-in-global-coffee-production/">USDA forecast via UkrAgroConsult</a></li>
+      <li>Drying time: <a href="https://www.coffeeresearch.org/agriculture/drying.htm">Coffee Research</a>, <a href="https://perfectdailygrind.com/2020/11/a-guide-to-coffee-drying/">Perfect Daily Grind</a></li>
+      <li>First crack: <a href="https://scottjames.github.io/coffee-roasting/notes/roasting_temperature_guide.html">Roasting temperature guide</a>, <a href="https://coffeeresearch.org/coffee/roasting.htm">Coffee Research</a></li>
+      <li>Coffee farms: <a href="https://carto.com/blog/enveritas-coffee-poverty-visualization">Enveritas via CARTO</a>, <a href="https://www.iisd.org/publications/global-market-report-coffee">IISD 2022 market report</a></li>
+    </ul>
+    <p class="sources__note">Illustrations are placeholders. The flavour wheel is a simplified wheel of our own, not the SCA / World Coffee Research wheel.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js?v=4" defer></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# local Claude Code settings (preview server config)
+.claude/
+
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
