@@ -75,16 +75,21 @@ function initRatio() {
   const input = document.getElementById('ratio');
   if (!input) return;
   const out = document.getElementById('ratio-out');
-  const dose = document.getElementById('ratio-dose');
+  const yieldOut = document.getElementById('ratio-yield');
+  const styleOut = document.getElementById('ratio-style');
   const mark = document.querySelector('.meter__mark');
-  const WATER = 250;
+  const DOSE = 18; // grams of ground coffee in the basket
+  const MIN = Number(input.min), MAX = Number(input.max);
+  // Espresso ratios are dose : yield (ground coffee in, liquid espresso out).
+  const style = r => (r <= 1.5 ? 'a ristretto' : r >= 2.5 ? 'a lungo' : 'a normale');
   const update = () => {
     const r = Number(input.value);
-    const grams = Math.round(WATER / r);
+    const grams = Math.round(DOSE * r);
     out.value = `1:${r}`;
-    dose.value = `${grams} g`;
-    mark.style.left = `${((r - 12) / 6) * 100}%`;
-    input.setAttribute('aria-valuetext', `1 to ${r}: ${grams} grams of coffee for ${WATER} grams of water`);
+    yieldOut.value = `${grams} g`;
+    styleOut.value = style(r);
+    mark.style.left = `${((r - MIN) / (MAX - MIN)) * 100}%`;
+    input.setAttribute('aria-valuetext', `1 to ${r}: ${DOSE} grams of coffee in, ${grams} grams of espresso out, ${style(r)}`);
   };
   input.addEventListener('input', update);
   update();
@@ -327,14 +332,14 @@ function initMotion() {
     });
   }
 
-  // 8. Brewing: the four dials turn and the kettle pours.
+  // 8. Brewing: the four dials turn and an espresso shot runs into the cup.
   {
     const s = scene(8), tl = passing(s);
     $$('.dial', s).forEach((d, i) => tl.fromTo($('.dial__needle', d), { rotation: -130, svgOrigin: '0 0' },
       { rotation: Number(d.dataset.angle), svgOrigin: '0 0', duration: 0.45, ease: 'power2.out' }, 0.1 + i * 0.1));
     tl.from($$('.dial .label', s), { opacity: 0, y: 15, stagger: 0.1, duration: 0.2 }, 0.1);
-    draw(tl, $('.pour__stream', s), { duration: 0.3 }, 0.25);
-    draw(tl, $('.pour__drip', s), { duration: 0.3 }, 0.55);
+    draw(tl, $$('.pour__stream', s), { duration: 0.3, ease: 'none' }, 0.25);
+    draw(tl, $('.pour__crema', s), { duration: 0.25 }, 0.55);
   }
 
   // 9. Tasting (held): the flavour wheel unfolds ring by ring, the spoon dips.

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
   <a class="skip" href="#scene-1">Skip the intro</a>
@@ -377,14 +377,14 @@
       <div class="scene__sticky">
         <div class="card">
           <p class="eyebrow">Turning seed into flavour</p>
-          <h2 id="h-8">Four dials in every cup</h2>
-          <p>Grind size, coffee-to-water ratio, water temperature and contact time decide what ends up in the cup. Espresso uses a fine grind and pressure. A pour-over uses a medium grind and gravity.</p>
+          <h2 id="h-8">Four dials in every shot</h2>
+          <p>Grind size, ratio, water temperature and shot time shape the shot. The machine pushes water at about 93&nbsp;°C through fine grounds at around 9 bar, for 25 to 30 seconds.</p>
           <div class="ratio">
-            <label for="ratio">Try the ratio <output id="ratio-out" for="ratio">1:15</output></label>
-            <input type="range" id="ratio" min="12" max="18" step="0.5" value="15">
+            <label for="ratio">Try the ratio <output id="ratio-out" for="ratio">1:2</output></label>
+            <input type="range" id="ratio" min="1" max="3" step="0.25" value="2">
             <div class="meter" aria-hidden="true"><span class="meter__mark"></span></div>
-            <div class="meter__ends" aria-hidden="true"><span>Stronger</span><span>Lighter</span></div>
-            <p class="ratio__note"><output id="ratio-dose">17 g</output> of coffee for 250 g of water</p>
+            <div class="meter__ends" aria-hidden="true"><span>Ristretto, stronger</span><span>Lungo, lighter</span></div>
+            <p class="ratio__note"><b>18 g</b> in, <output id="ratio-yield">36 g</output> out: <output id="ratio-style">a normale</output></p>
           </div>
         </div>
         <div class="stage" style="--focus-m:.6">
@@ -392,9 +392,11 @@
             <div class="layer layer--back" data-depth="back"><img src="assets/scene-08/back.svg" alt="" loading="lazy"></div>
             <div class="layer layer--mid" data-depth="mid"><img src="assets/scene-08/mid.svg" alt="" loading="lazy"></div>
             <div class="overlay" data-depth="mid" aria-hidden="true">
+              <!-- an espresso shot: two streams from the portafilter's spouts, then crema at the cup's rim -->
               <svg class="fx pour" viewBox="0 0 1920 1080">
-                <path class="pour__stream" pathLength="1" d="M1112,480 C1124,500 1146,526 1150,568"/>
-                <path class="pour__drip" pathLength="1" d="M1150,642 L1150,700"/>
+                <path class="pour__stream" pathLength="1" d="M1636,622 L1637,717"/>
+                <path class="pour__stream" pathLength="1" d="M1654,622 L1653,717"/>
+                <path class="pour__crema" pathLength="1" d="M1618,721 L1672,721"/>
               </svg>
             </div>
             <div class="layer layer--front is-optional" data-depth="front"><img src="assets/scene-08/front.svg" alt="" loading="lazy"></div>
@@ -515,6 +517,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="js/main.js?v=4" defer></script>
+  <script src="js/main.js?v=9" defer></script>
 </body>
 </html>

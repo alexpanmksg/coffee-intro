@@ -104,12 +104,12 @@ Heat turns hard green seeds into brittle brown beans, as sugars and amino acids 
 
 ### 8. Brewing
 
-**Heading:** Four dials in every cup
+**Heading:** Four dials in every shot
 
-Grind size, coffee-to-water ratio, water temperature and contact time decide what ends up in the cup. Espresso uses a fine grind and pressure. A pour-over uses a medium grind and gravity.
+Grind size, ratio, water temperature and shot time shape the shot. The machine pushes water at about 93 °C through fine grounds at around 9 bar, for 25 to 30 seconds.
 
 **Dial labels:** Grind · Ratio · Temperature · Time
-**Optional interactive:** Ratio slider (1:12 to 1:18) · Strength meter: Stronger ↔ Lighter
+**Optional interactive:** Espresso ratio slider, dose to yield (1:1 to 1:3, with 18 g in), shown as "18 g in, 36 g out: a normale" · Meter: Ristretto, stronger ↔ Lungo, lighter · Names the shot: ristretto (up to 1:1.5), normale, lungo (1:2.5 and up)
 
 ### 9. Tasting
 
