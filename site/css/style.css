@@ -277,6 +277,17 @@ html:not(.motion) .chain { left: 2%; width: 96%; top: auto; bottom: 3%; height: 
 .btn--primary { background: var(--espresso); color: var(--cream); }
 .btn--primary:hover { background: var(--roast); border-color: var(--roast); }
 
+/* ---------- support (Ko-fi) ---------- */
+.support {
+  position: relative; z-index: 1;
+  max-width: 48rem; margin: 3rem auto 0; padding: 2.5rem 1.5rem;
+  background: var(--cream); border-top: 4px solid var(--roast); border-radius: .75rem;
+  text-align: center;
+}
+.support h2 { font-size: 1.6rem; margin-top: 0; }
+.support p { max-width: 36rem; margin: 0 auto 1.5rem; }
+@media (max-width: 52rem) { .support { margin-left: 1rem; margin-right: 1rem; } }
+
 /* ---------- sources ---------- */
 .sources { max-width: 48rem; margin: 0 auto; padding: 4rem 1.25rem 6rem; font-size: .95rem; }
 .sources h2 { font-size: 1.6rem; }
@@ -304,11 +315,14 @@ html:not(.motion) .chain { left: 2%; width: 96%; top: auto; bottom: 3%; height: 
   --focus: .55;
   position: absolute;
   left: 50%; top: 50%;
-  width: max(100cqw, 177.78cqh);
+  --stage-w: max(100cqw, 177.78cqh);
+  width: var(--stage-w);
   height: max(100cqh, 56.25cqw);
   aspect-ratio: auto;
   border-radius: 0;
-  transform: translate(calc(var(--focus) * -100%), -50%);
+  /* shift toward the focus point, but never so far that an edge of the stage comes into view
+     (on screens wider than 16:9 the stage is exactly as wide as the screen, so it centres) */
+  transform: translate(calc(-1 * clamp(50cqw, var(--focus) * var(--stage-w), var(--stage-w) - 50cqw)), -50%);
 }
 .motion .card {
   position: absolute; z-index: 5;

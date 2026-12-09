@@ -133,7 +133,15 @@ About 12.5 million farms grow the world's coffee, and most are small family plot
 
 Seed, cherry, sun, fire, water and many hands went into this cup. Taste it slowly.
 
-**Call to action:** depends on the open questions below. Draft buttons: "Visit the café" · "Start the SCA Introduction to Coffee course"
+**Call to action:** "Visit the café on Instagram" (instagram.com/thecommonclubcafe) · "Connect on LinkedIn" (linkedin.com/in/alexpanmk)
+
+### Support (after scene 11, before Sources)
+
+**Heading:** Support my work
+
+I'm working towards building digital experiences for growth and impact. If you enjoyed this, please consider contributing so I can spend more time creating content like this.
+
+**Button:** "Support me on Ko-fi" (ko-fi.com/alexpanmk)
 
 ## Length
 
