@@ -3,6 +3,9 @@
 A static scroll page that follows one bean from seed to cup in 12 scenes.
 Plan: `Introduction to Coffee — Parallax Explainer Plan.md`. Copy: `content/copy.md`.
 
+Live: https://alexpanmksg.github.io/coffee-intro/ — every push to `main` republishes
+`site/` through `.github/workflows/pages.yml`.
+
 ## Run it
 
 ```powershell
